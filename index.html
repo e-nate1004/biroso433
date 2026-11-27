@@ -330,6 +330,28 @@ footer p { margin: 0 0 6px; }
 .a2hs-steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; background: var(--accent); color: var(--surface); font-size: 13px; font-weight: 700; }
 .a2hs-ic { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 0 2px; vertical-align: -6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .a2hs-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* ── 내 방 Wi-Fi 창 (v1.4): 글씨 크게, 손님이 직접 닫을 때만 닫힘 ── */
+.wf { position: fixed; inset: 0; z-index: 72; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0.5); }
+.wf.open { display: flex; }
+.wf-sheet { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: var(--radius) var(--radius) 0 0; padding: 20px 20px calc(22px + env(safe-area-inset-bottom, 0px)); font-family: var(--font); }
+.wf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.wf-head h2 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+.wf-x { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 16px; border-radius: 99px; border: 0; background: var(--accent-soft); color: var(--ink); font: 700 17px/1 var(--font); cursor: pointer; }
+.wf-x span[aria-hidden] { font-size: 18px; }
+.wf-lead { margin: 0 0 14px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.wf-rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wf-room { min-height: 68px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: 700 21px/1.2 var(--font); cursor: pointer; }
+.wf-room:active { transform: scale(.97); }
+.wf-box { display: grid; gap: 12px; }
+.wf-box[hidden], .wf [hidden] { display: none; }
+.wf-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 16px; background: var(--bg); }
+.wf-field small { display: block; font-size: 16px; color: var(--muted); margin-bottom: 2px; }
+.wf-field b { display: block; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wf-field.pw b { font-size: 30px; letter-spacing: 0.06em; }
+.wf-copy { flex: none; min-width: 84px; min-height: 56px; padding: 0 16px; border-radius: 14px; border: 0; background: var(--accent); color: var(--surface); font: 700 18px/1.2 var(--font); cursor: pointer; }
+.wf-copy.done { background: var(--accent-soft); color: var(--accent); }
+.wf-change { justify-self: start; min-height: 48px; padding: 0 4px; border: 0; background: transparent; color: var(--accent); font: 700 17px/1 var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.wf-close2 { display: block; width: 100%; margin-top: 18px; min-height: 56px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 700 19px/1 var(--font); cursor: pointer; }
 .a2hs-note { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 13px; line-height: 1.55; color: var(--ink); }
 
 /* 약도 */
@@ -487,8 +509,214 @@ section h2 { font-size: 21px; margin: 10px 0 8px; }
 /* ━━ 중국어 화면: 구글 지도 안 보이게 (중국 로밍에서는 구글 지도가 열리지 않음) ━━ */
 html[lang="zh-CN"] .row.jeju-map, html[lang="zh-CN"] #mpGoogle { display: none !important; }
 
+
+/* ━━ 색 시안 B안: 비로소 전용 — Salon White 60 · Gable Black 30 · Brick 10 ━━ */
+:root {
+  --bg: #F4F1EA; --surface: #FBF9F5; --ink: #1E1E1C; --muted: #5E5B55; --line: #E6E1D6;
+  --accent: #1E1E1C; --accent-soft: #E6E1D6; --todo: #9A4A30; --sunset: #9A4A30; --sunset-soft: #F1E3DC; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161615; --surface: #22211F; --ink: #F4F1EA; --muted: #B3ADA2; --line: #34322E;
+  --accent: #F4F1EA; --accent-soft: #2E2C28; --todo: #E8B49F; --sunset: #D0775A; --sunset-soft: #33241D; } }
+:root[data-theme="dark"] {
+  --bg: #161615; --surface: #22211F; --ink: #F4F1EA; --muted: #B3ADA2; --line: #34322E;
+  --accent: #F4F1EA; --accent-soft: #2E2C28; --todo: #E8B49F; --sunset: #D0775A; --sunset-soft: #33241D; }
+.h-num { color: #E8B49F; }
+.menu a b { color: #E8B49F; opacity: 1; }
+.taxi { background: #1E1E1C; }
+.btn.primary { background: #9A4A30; color: #FFFFFF; }
+.tabbar a.on { color: #9A4A30; }
+.quick a[href="#contact"] { background: #9A4A30; border-color: #9A4A30; color: #FFFFFF; }
+.quick a[href="#contact"] small { color: #FFFFFF; }
+.quick a[href="#contact"] .ic { background: rgba(255,255,255,0.18); color: #FFFFFF; }
+.menu a::after { background: linear-gradient(180deg, rgba(30,30,28,0) 35%, rgba(30,30,28,0.78) 100%); }
+
+/* ━━ v1.5 메인 압축: 칸 사이 8, '이용 안내' 제목 위만 20 ━━ */
+.today .half { padding: 6px 12px; min-height: 44px; }
+.today .sun { width: 22px; height: 22px; }
+.today .sun-txt { flex-direction: row; align-items: baseline; gap: 8px; }
+.today small { font-size: 12.5px; }
+.today strong { font-size: 19px; }
+.today .sunset-half { flex-wrap: nowrap; gap: 10px; }
+.today .tip { white-space: nowrap; }
+.today small, .today .tip { font-size: 11.5px; white-space: nowrap; }
+.today strong { font-size: 18px; }
+.today .sun-txt { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.today .sun-txt small { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.today .sun-txt strong { flex: none; }
+.today .sunset-half .tip { flex: none; margin-left: 0; }
+.quick a.site-tile strong { min-width: 0; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick a.site-tile small { font-size: 12px; }
+.story { margin-top: 8px; }
+.quick { margin-top: 8px; gap: 8px; }
+.quick a.s3 { flex-direction: row; align-items: center; gap: 6px; padding: 6px 8px; min-height: 48px; }
+.quick a.s3 .ic { width: 24px; height: 24px; border-radius: 6px; }
+.quick a.s3 .ic svg { width: 15px; height: 15px; }
+.quick a.s3 > span:last-child { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.quick a.s3 small { font-size: 10.5px; }
+.quick a.s3 strong { font-size: 13px; }
+.quick a:not(.s3):not(.site-tile) { min-height: 44px; padding: 4px 10px; }
+.quick a:not(.s3):not(.site-tile) .ic { width: 28px; height: 28px; }
+.quick a:not(.s3):not(.site-tile) > span:last-child { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.quick a.site-tile { grid-column: 1 / -1; min-height: 44px; padding: 4px 12px; display: flex; align-items: center; gap: 10px; }
+.quick a.site-tile .ic { width: 28px; height: 28px; border-radius: 7px; }
+.quick a.site-tile .ic svg { width: 17px; height: 17px; }
+.quick a.site-tile strong { font-size: 14px; font-weight: 600; }
+.quick a.site-tile small { margin-left: auto; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.block-title { margin: 20px 0 8px; }
+.menu { gap: 8px; }
+.menu a.vid-tile { grid-column: 1 / -1; aspect-ratio: auto; height: 92px; }
+html[lang="ko"] .menu a.vid-tile { display: none; }
+.imv { background-image: url(media/taxi_poster.jpg); background-position: center 35%; }
+.wrap > main { display: none; }
+footer { padding-block: 16px 12px; }
+
+/* ━━ v1.5 안내 팝업 ━━ */
+.sp { position: fixed; inset: 0; z-index: 30; display: none; flex-direction: column; background: var(--bg); color: var(--ink); }
+.sp.open { display: flex; animation: spIn .22s ease; }
+@keyframes spIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sp.open { animation: none; } }
+.sp-head { flex: none; display: flex; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.sp-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-lang { display: flex; gap: 1px; flex: none; }
+.sp-lang button { min-width: 30px; height: 32px; padding: 0 4px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: 700 12px/1 var(--font); cursor: pointer; }
+.sp-lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+.sp-x { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 99px; background: var(--accent); color: var(--surface); font: 700 15px/1 var(--font); cursor: pointer; }
+.sp-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.sp-in { max-width: 560px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.sp-in > section > h2:first-of-type { display: none; }
+.sp-in > section { margin: 0; }
+.sp-close2 { display: block; width: 100%; min-height: 52px; margin: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px)); border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 700 17px/1 var(--font); cursor: pointer; }
+.vid-list { display: grid; gap: 12px; }
+.vid-card { margin: 0; }
+.vid-card video { display: block; width: 100%; max-height: 72vh; aspect-ratio: 9 / 16; background: #000; border-radius: var(--radius); }
+.vid-card figcaption { margin-top: 6px; font-weight: 600; }
+
+/* ━━ v1.5 큰 약도: 확대 버튼 ━━ */
+.sv-tools { position: absolute; z-index: 1; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 12px; background: rgba(20,20,18,0.78); }
+.sv-b { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(255,255,255,0.16); color: #fff; font: 700 15px/1 var(--font); white-space: nowrap; cursor: pointer; }
+.sv-rot[aria-pressed="true"] { background: #9A4A30; }
+.sitemap-view .close { width: 44px; height: 44px; background: rgba(20,20,18,0.78); }
+.quick a.s3 strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+/* v1.5 목록 압축 (맛집·편의시설) 2026-11-27 */
+.eat-item{padding:6px 12px;gap:10px;min-height:46px;box-sizing:border-box}
+.eat-item strong{font-size:14.5px;line-height:1.3}
+.eat-item small{font-size:12.5px;line-height:1.3;margin-top:0}
+.eat-item .go{width:26px;height:26px}
+.eat-item .go svg{width:15px;height:15px}
+.eat-cat{margin:14px 4px 6px}
+.chips{margin-top:12px}
+.near-chips{margin-top:12px}
+.eat-cover{margin-top:10px}
+.mp-wrap h2{margin-bottom:6px}
+
+.eat-item strong,.eat-item small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eat-item strong .eat-top{vertical-align:1px}
+
+/* ━━ v1.5 호스트의 영상 노트 ━━ */
+.imv { background-image: url(media/vnote_bg.webp) !important; background-position: center 60% !important; }
+.vn-intro { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.vn-shelf { margin-top: 16px; }
+.vn-shelf h3 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.vn-shelf h3 span { color: var(--muted); font-weight: 500; font-size: 13px; }
+.vn-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.vn-row::-webkit-scrollbar { display: none; }
+.vn-card { flex: none; width: 128px; scroll-snap-align: start; border: 0; padding: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.vn-thumb { position: relative; display: block; width: 128px; aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: #1E1E1C center / cover no-repeat; }
+.vn-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55)); }
+.vn-play { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(255,255,255,.88); display: grid; place-items: center; z-index: 1; }
+.vn-play svg { width: 16px; height: 16px; margin-left: 3px; fill: #1E1E1C; }
+.vn-dur { position: absolute; right: 6px; bottom: 6px; z-index: 1; color: #fff; font-size: 11.5px; font-weight: 600; }
+.vn-t { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vn-soon .vn-thumb { background: var(--surface); border: 1px dashed var(--line); display: grid; place-items: center; }
+.vn-soon .vn-thumb::after { display: none; }
+.vn-soon .vn-thumb em { font-style: normal; color: var(--muted); font-size: 12.5px; text-align: center; padding: 0 10px; line-height: 1.4; }
+.vp { position: fixed; inset: 0; z-index: 60; display: none; background: #000; }
+.vp.open { display: block; }
+.vp video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.vp-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 18px 16px; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0)); color: #fff; pointer-events: none; }
+.vp-top > * { pointer-events: auto; }
+.vp-count { flex: none; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(255,255,255,.18); }
+.vp-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.vp-x svg, .vp-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vp-nav { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
+.vp-nav button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.vp-nav button[disabled] { opacity: .25; cursor: default; }
+.vp.single .vp-nav, .vp.single .vp-count { display: none; }
+
+/* v1.5 계절별 433 색: 첫 화면 사진에 맞춤 (봄 라일락 · 여름 수국 파랑 · 가을 억새 금빛 · 겨울 동백 붉은빛) */
+:root[data-season="spring"] .hero h1 .h-num { color: #CDB8F2; }
+:root[data-season="summer"] .hero h1 .h-num { color: #A8C9F2; }
+:root[data-season="autumn"] .hero h1 .h-num { color: #EBCB86; }
+:root[data-season="winter"] .hero h1 .h-num { color: #F28C96; }
+.vn-row { align-items: flex-start; }
+.vn-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 </style>
 </head><body>
+<script>
+// ━━ v1.5 창 관리: 열린 순서대로 쌓고, 뒤로 가기·Esc는 맨 위 한 겹만 닫음 ━━
+(function () {
+  var stack = [], ignorePop = 0, pushedFor = {};
+  // 원래부터 뒤로 가기를 스스로 처리하는 창 / 그렇지 않은 창
+  var SELF = { mappage: 'mpBack', eatpage: 'eatBack', nearpage: 'nearBack', airpage: 'airBack', mrView: 'mrClose' };
+  var PLAIN = { vp: 'vpX', wf: 'wfX', siteMapView: 'siteMapClose', driver: 'closeDriver', a2hs: 'a2hsClose' };
+  var MINE = { secPop: 'spX' };
+  var SKEY = { mappage: 'map', eatpage: 'eat', nearpage: 'near', airpage: 'air', mrView: 'mr' };
+  function isOpen(el) { return el.classList.contains('open'); }
+  function sync() {
+    Object.keys(SELF).concat(Object.keys(PLAIN), Object.keys(MINE)).forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      var at = stack.indexOf(id), o = isOpen(el);
+      if (o && at < 0) {
+        stack.push(id);
+        if (PLAIN[id]) { try { history.pushState({ L: id }, ''); pushedFor[id] = true; } catch (e) {} }
+      } else if (!o && at >= 0) {
+        stack.splice(at, 1);
+        // 스스로 뒤로 가기를 하는 창을 '닫기'로 닫았으면, 곧 올 뒤로 가기 신호는 무시
+        if (SELF[id] && history.state && history.state[SKEY[id]]) ignorePop++;
+        if (PLAIN[id] && pushedFor[id]) {
+          pushedFor[id] = false;
+          if (history.state && history.state.L === id) { ignorePop++; try { history.back(); } catch (e) { ignorePop--; } }
+        }
+      }
+    });
+    document.body.style.overflow = stack.length ? 'hidden' : '';
+  }
+  window.LAYERS = { stack: stack, sync: sync };
+  function closeTop() {
+    var id = stack[stack.length - 1]; if (!id) return false;
+    if (MINE[id]) { window.closeSecPop(false); return true; }
+    var btn = document.getElementById(SELF[id] || PLAIN[id]); if (btn) btn.click();
+    return true;
+  }
+  window.addEventListener('popstate', function (e) {
+    if (ignorePop > 0) { ignorePop--; e.stopImmediatePropagation(); return; }
+    var id = stack[stack.length - 1]; if (!id) return;
+    if (SELF[id]) return;                       // 그 창이 스스로 닫음 (다른 창은 이미 닫혀 있어 영향 없음)
+    e.stopImmediatePropagation();
+    if (MINE[id]) window.closeSecPop(true);
+    else { var b = document.getElementById(PLAIN[id]); if (b) b.click(); }
+  }, true);
+  window.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !stack.length) return;
+    e.stopImmediatePropagation(); e.preventDefault(); closeTop();
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    var mo = new MutationObserver(sync);
+    Object.keys(SELF).concat(Object.keys(PLAIN), Object.keys(MINE)).forEach(function (id) {
+      var el = document.getElementById(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+    // 바깥을 눌러 닫히던 창도 '닫기'로만 닫히게
+    ['mrView', 'a2hs'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', function (e) { if (e.target === el) e.stopImmediatePropagation(); }, true);
+    });
+    sync();   // 주소로 바로 열린 팝업도 관리 대상에 넣기
+  });
+})();
+</script>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
@@ -523,7 +751,14 @@ html[lang="zh-CN"] .row.jeju-map, html[lang="zh-CN"] #mpGoogle { display: none !
 
 <!-- ━━━━━━━━━━ 첫 화면 ━━━━━━━━━━ -->
 <header class="hero" id="home">
-  <div class="pic im0" role="img" aria-label="돌담 정원과 하늘 아래 비로소433 외관"></div>
+  <div class="pic im0" role="img" aria-label="돌담 정원과 하늘 아래 비로소433 외관"></div><script>
+/* v1.5 계절별 첫 화면 사진(모두 사장님 사진): 봄 보라꽃 정원 · 여름 온실 앞 수국 · 가을 정원 팜파스 · 겨울 눈 쌓인 비로소433 */
+(function () { try {
+  var m = new Date().getMonth() + 1, s = (m >= 6 && m <= 8) ? 'summer' : (m >= 9 && m <= 11) ? 'autumn' : (m === 12 || m <= 2) ? 'winter' : 'spring';
+  var q = (location.search.match(/[?&]season=(spring|summer|autumn|winter)/) || [])[1]; if (q) s = q; document.documentElement.setAttribute('data-season', s);
+  if (s) { var el = document.currentScript.previousElementSibling; el.style.backgroundImage = 'url(media/hero_' + s + '.webp)'; el.style.backgroundPosition = 'center'; }
+} catch (e) {} })();
+</script>
   <div class="hero-top">
     <span class="brand">BIROSO 433</span>
     <div class="hero-right"><div class="lang" role="group" aria-label="Language">
@@ -597,23 +832,23 @@ html[lang="zh-CN"] .row.jeju-map, html[lang="zh-CN"] #mpGoogle { display: none !
   <!-- 바로가기 4개 -->
   <nav class="quick" aria-label="Quick links">
     <a href="#checkin" class="s3"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span><small data-ko="체크인" data-en="Check-in" data-zh="入住" data-ja="チェックイン">체크인</small><strong data-ko="오후 4시" data-en="4:00 PM" data-zh="下午4点" data-ja="午後4時">오후 4시</strong></span></a>
-    <a href="#room" class="s3"><span class="ic"><svg class="i"><use href="#i-wifi"/></svg></span><span><small>Wi-Fi</small><strong data-ko="셋톱박스" data-en="Set-top box" data-zh="机顶盒" data-ja="セットトップボックス">셋톱박스</strong></span></a>
+    <a href="#wifi" id="wifiTile" class="s3" aria-haspopup="dialog"><span class="ic"><svg class="i"><use href="#i-wifi"/></svg></span><span><small>Wi-Fi</small><strong id="wifiTileTxt">비밀번호</strong></span></a>
     <a href="#checkin" class="s3"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><span><small data-ko="체크아웃" data-en="Check-out" data-zh="退房" data-ja="チェックアウト">체크아웃</small><strong data-ko="오전 11시" data-en="11:00 AM" data-zh="上午11点" data-ja="午前11時">오전 11시</strong></span></a>
     <a href="#breakfast"><span class="ic"><svg class="i"><use href="#i-cup"/></svg></span><span><small data-ko="조식 시간" data-en="Breakfast" data-zh="早餐时间" data-ja="朝食の時間">조식 시간</small><strong data-ko="오전 8:30~9:30" data-en="8:30–9:30 AM" data-zh="上午8:30–9:30" data-ja="午前8:30〜9:30">오전 8:30~9:30</strong></span></a>
     <a href="#contact"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><span><small data-ko="도움이 필요할 때" data-en="Need help?" data-zh="需要帮助时" data-ja="お困りのとき">도움이 필요할 때</small><strong data-ko="연락하기" data-en="Contact" data-zh="联系我们" data-ja="連絡する">연락하기</strong></span></a>
+    <a href="#siteinfo" class="site-tile"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><strong data-ko="약도 · 주차 · 입구" data-en="Site map · parking · entrance" data-zh="平面图 · 停车 · 入口" data-ja="案内図・駐車・入口">약도 · 주차 · 입구</strong><small data-ko="내 방 가는 길 ›" data-en="Find your room ›" data-zh="去客房的路 ›" data-ja="お部屋への道順 ›">내 방 가는 길 ›</small></a>
   </nav>
 
   <!-- 메뉴 타일 8개 -->
   <h2 class="block-title" data-ko="이용 안내" data-en="Guide" data-zh="入住指南" data-ja="ご案内">이용 안내</h2>
   <nav class="menu" aria-label="Menu">
     <a href="#directions"><span class="pic im1"></span><span class="t"><b>01</b><i data-ko="오시는 길" data-en="Getting Here" data-zh="交通" data-ja="アクセス">오시는 길</i></span></a>
-    <a href="#checkin"><span class="pic im2"></span><span class="t"><b>02</b><i data-ko="체크인 · 아웃" data-en="Check-in / out" data-zh="入住 · 退房" data-ja="チェックイン · アウト">체크인 · 아웃</i></span></a>
-    <a href="#room"><span class="pic im3"></span><span class="t"><b>03</b><i data-ko="객실 이용안내" data-en="Your Room" data-zh="客房" data-ja="お部屋">객실 이용안내</i></span></a>
-    <a href="#breakfast"><span class="pic im4"></span><span class="t"><b>04</b><i data-ko="조식" data-en="Breakfast" data-zh="早餐" data-ja="朝食">조식</i></span></a>
-    <a href="#spaces"><span class="pic im5"></span><span class="t"><b>05</b><i data-ko="비로소 공간" data-en="Our Spaces" data-zh="公共空间" data-ja="共用スペース">비로소 공간</i></span></a>
-    <a href="#around"><span class="pic im6"></span><span class="t"><b>06</b><i data-ko="주변 정보" data-en="Around Namwon-ri" data-zh="周边" data-ja="周辺情報">주변 정보</i></span></a>
-    <a href="#living"><span class="pic im7"></span><span class="t"><b>07</b><i data-ko="생활 정보" data-en="Good to Know" data-zh="生活信息" data-ja="生活情報">생활 정보</i></span></a>
-    <a href="#contact"><span class="pic im8"></span><span class="t"><b>08</b><i data-ko="연락하기" data-en="Contact" data-zh="联系" data-ja="連絡先">연락하기</i></span></a>
+    <a href="#room"><span class="pic im3"></span><span class="t"><b>02</b><i data-ko="객실 이용안내" data-en="Your Room" data-zh="客房" data-ja="お部屋">객실 이용안내</i></span></a>
+    <a href="#spaces"><span class="pic im5"></span><span class="t"><b>03</b><i data-ko="비로소 공간" data-en="Our Spaces" data-zh="公共空间" data-ja="共用スペース">비로소 공간</i></span></a>
+    <a href="#around"><span class="pic im6"></span><span class="t"><b>04</b><i data-ko="주변 정보" data-en="Around Namwon-ri" data-zh="周边" data-ja="周辺情報">주변 정보</i></span></a>
+    <a href="#living"><span class="pic im7"></span><span class="t"><b>05</b><i data-ko="생활 정보" data-en="Good to Know" data-zh="生活信息" data-ja="生活情報">생활 정보</i></span></a>
+    <a href="#contact"><span class="pic im8"></span><span class="t"><b>06</b><i data-ko="연락하기" data-en="Contact" data-zh="联系" data-ja="連絡先">연락하기</i></span></a>
+    <a href="#video" class="vid-tile"><span class="pic imv"></span><span class="t"><b>07</b><i data-ko="호스트의 영상 노트" data-en="Host's Video Notes" data-zh="房东的视频笔记" data-ja="ホストの動画ノート">호스트의 영상 노트</i></span></a>
   </nav>
 
   <main>
@@ -633,7 +868,7 @@ html[lang="zh-CN"] .row.jeju-map, html[lang="zh-CN"] #mpGoogle { display: none !
       <div class="list">
         <div class="row"><span class="ic"><svg class="i"><use href="#i-car"/></svg></span><div style="flex:1"><h3 data-ko="택시 Tip" data-en="Taxi tip" data-zh="出租车小贴士" data-ja="タクシーTip">택시 Tip</h3><ul class="mini"><li><span class="mi" aria-hidden="true">🚕</span><span data-ko="카카오T 앱이 가장 보편적이에요." data-en="Kakao T is the most common taxi app here." data-zh="Kakao T 是这里最常用的叫车 App。" data-ja="カカオTが一番一般的なタクシーアプリです。">카카오T 앱이 가장 보편적이에요.</span></li><li><span class="mi" aria-hidden="true">📱</span><span data-ko="우버(Uber) 앱으로도 호출할 수 있어요." data-en="You can also call one with the Uber app." data-zh="也可以用 Uber App 叫车。" data-ja="Uberアプリでも呼べます。">우버(Uber) 앱으로도 호출할 수 있어요.</span></li><li><span class="mi" aria-hidden="true">💬</span><span data-ko="두 방법 모두 어려우면 호스트에게 문의해 주세요." data-en="If neither works, please contact the host." data-zh="如果两种方式都不方便，请联系房东。" data-ja="どちらも難しい場合はホストにお問い合わせください。">두 방법 모두 어려우면 호스트에게 문의해 주세요.</span></li></ul></div></div>
         <div class="row"><span class="ic"><svg class="i"><use href="#i-car"/></svg></span><div><h3 data-ko="공항에서 오는 법(버스)" data-en="From the airport (bus)" data-zh="从机场出发（巴士）" data-ja="空港からの行き方（バス）">공항에서 오는 법(버스)</h3><button class="eat-open" id="airOpen"><span data-ko="버스 131 · 132번 시간표 보기" data-en="See bus 131 · 132 timetable" data-zh="查看131·132路时刻表" data-ja="131・132番バス時刻表を見る">버스 131 · 132번 시간표 보기</span><span aria-hidden="true">›</span></button></div></div>
-        <div class="row"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div style="flex:1"><div class="mr-head"><h3 data-ko="약도 · 주차 · 입구" data-en="Site map · parking · entrance" data-zh="平面图 · 停车 · 入口" data-ja="案内図・駐車・入口">약도 · 주차 · 입구</h3><button class="mr-open" id="mrOpen" type="button" data-ko="내 방 가는 길" data-en="Find your room" data-zh="去客房的路" data-ja="お部屋への道順">내 방 가는 길</button></div><button class="sitemap-btn" id="siteMapOpen" aria-label="약도 크게 보기"><span class="sitemap-img" role="img" aria-label="비로소433 전체 약도"></span><span class="sitemap-zoom" data-ko="크게 보기" data-en="Tap to enlarge" data-zh="点击放大" data-ja="タップで拡大">크게 보기</span></button><ul class="mini"><li><span class="mi" aria-hidden="true">🚗</span><span data-ko="태위로510번길에서 진입로로 들어오세요." data-en="Turn in from Taewi-ro 510beon-gil onto our entrance road." data-zh="从Taewi-ro 510beon-gil拐进入口道路。" data-ja="Taewi-ro 510beon-gilから進入路へお入りください。">태위로510번길에서 진입로로 들어오세요.</span></li><li><span class="mi" aria-hidden="true">🅿️</span><span data-ko="주차장은 진입로 끝, 비로소싸롱과 숙박동 사이에 있어요." data-en="Parking is at the end of the entrance road, between Biroso Salon and the Stay building." data-zh="停车场在入口道路尽头，位于 Biroso 沙龙和客房楼之间。" data-ja="駐車場は進入路の突き当たり、ビロソ・サロンと宿泊棟の間です。">주차장은 진입로 끝, 비로소싸롱과 숙박동 사이에 있어요.</span></li><li><span class="mi" aria-hidden="true">🏠</span><span data-ko="숙박동은 주차장 오른쪽의 긴 건물이에요. 비로소싸롱은 입구 쪽, 정원은 숙박동 뒤편이에요." data-en="The Stay building is the long building to the right of the parking. The Salon is by the entrance; the garden is behind the Stay building." data-zh="客房楼是停车场右侧的长条建筑。沙龙在入口一侧，花园在客房楼后方。" data-ja="宿泊棟は駐車場の右側にある細長い建物です。サロンは入口側、庭は宿泊棟の奥です。">숙박동은 주차장 오른쪽의 긴 건물이에요. 비로소싸롱은 입구 쪽, 정원은 숙박동 뒤편이에요.</span></li></ul></div></div>
+        
       </div>
     </section>
 
@@ -726,12 +961,39 @@ html[lang="zh-CN"] .row.jeju-map, html[lang="zh-CN"] #mpGoogle { display: none !
         <div class="row"><span class="ic"><svg class="i"><use href="#i-alert"/></svg></span><div><h3 data-ko="긴급 연락처" data-en="Emergency" data-zh="紧急电话" data-ja="緊急連絡先">긴급 연락처</h3><p data-ko="119 (화재 · 구급) · 1330 (관광통역 안내, 24시간)" data-en="119 (fire &amp; ambulance) · 1330 (tourist helpline, 24h, multilingual)" data-zh="119（火警 · 急救）· 1330（旅游翻译咨询，24小时，中文可）" data-ja="119（火事 · 救急）· 1330（観光通訳案内、24時間、日本語可）">119 (화재 · 구급) · 1330 (관광통역 안내, 24시간)</p></div></div>
       </div>
     </section>
+
+    <!-- 약도 · 주차 · 입구 (v1.5: 메인 바로가기에서 팝업으로) -->
+    <section id="siteinfo">
+      <h2 data-ko="약도 · 주차 · 입구" data-en="Site map · parking · entrance" data-zh="平面图 · 停车 · 入口" data-ja="案内図・駐車・入口">약도 · 주차 · 입구</h2>
+      <div class="list"><div class="row"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div style="flex:1"><div class="mr-head"><h3 data-ko="약도 · 주차 · 입구" data-en="Site map · parking · entrance" data-zh="平面图 · 停车 · 入口" data-ja="案内図・駐車・入口">약도 · 주차 · 입구</h3><button class="mr-open" id="mrOpen" type="button" data-ko="내 방 가는 길" data-en="Find your room" data-zh="去客房的路" data-ja="お部屋への道順">내 방 가는 길</button></div><button class="sitemap-btn" id="siteMapOpen" aria-label="약도 크게 보기"><span class="sitemap-img" role="img" aria-label="비로소433 전체 약도"></span><span class="sitemap-zoom" data-ko="크게 보기" data-en="Tap to enlarge" data-zh="点击放大" data-ja="タップで拡大">크게 보기</span></button><ul class="mini"><li><span class="mi" aria-hidden="true">🚗</span><span data-ko="태위로510번길에서 진입로로 들어오세요." data-en="Turn in from Taewi-ro 510beon-gil onto our entrance road." data-zh="从Taewi-ro 510beon-gil拐进入口道路。" data-ja="Taewi-ro 510beon-gilから進入路へお入りください。">태위로510번길에서 진입로로 들어오세요.</span></li><li><span class="mi" aria-hidden="true">🅿️</span><span data-ko="주차장은 진입로 끝, 비로소싸롱과 숙박동 사이에 있어요." data-en="Parking is at the end of the entrance road, between Biroso Salon and the Stay building." data-zh="停车场在入口道路尽头，位于 Biroso 沙龙和客房楼之间。" data-ja="駐車場は進入路の突き当たり、ビロソ・サロンと宿泊棟の間です。">주차장은 진입로 끝, 비로소싸롱과 숙박동 사이에 있어요.</span></li><li><span class="mi" aria-hidden="true">🏠</span><span data-ko="숙박동은 주차장 오른쪽의 긴 건물이에요. 비로소싸롱은 입구 쪽, 정원은 숙박동 뒤편이에요." data-en="The Stay building is the long building to the right of the parking. The Salon is by the entrance; the garden is behind the Stay building." data-zh="客房楼是停车场右侧的长条建筑。沙龙在入口一侧，花园在客房楼后方。" data-ja="宿泊棟は駐車場の右側にある細長い建物です。サロンは入口側、庭は宿泊棟の奥です。">숙박동은 주차장 오른쪽의 긴 건물이에요. 비로소싸롱은 입구 쪽, 정원은 숙박동 뒤편이에요.</span></li></ul></div></div></div>
+    </section>
+
+    <!-- 영상으로 보기 (v1.5, 한국어 화면에서는 숨김) -->
+    <section id="video">
+      <h2 data-ko="호스트의 영상 노트" data-en="Host's Video Notes" data-zh="房东的视频笔记" data-ja="ホストの動画ノート">호스트의 영상 노트</h2>
+      <p class="vn-intro" data-ko="호스트가 직접 만든 짧은 영상이에요. 제주 여행 팁과 비로소433 즐기는 법을 담았어요." data-en="Short videos made by your host — Jeju travel tips and ways to enjoy your stay." data-zh="房东亲手做的小视频：济州旅行小贴士和民宿玩法。" data-ja="ホストが作った短い動画です。済州旅のコツとお宿の楽しみ方をご紹介します。">호스트가 직접 만든 짧은 영상이에요. 제주 여행 팁과 비로소433 즐기는 법을 담았어요.</p>
+      <div id="vnShelves"></div>
+    </section>
   </main>
 
   <footer>
-    <p data-ko="사진: 사운드로잉 · 색보정: Gemini 나노바나나" data-en="Photos: Soundrawing · Color: Gemini Nano Banana" data-zh="摄影：Soundrawing · 调色：Gemini Nano Banana" data-ja="写真：Soundrawing · 色調整：Gemini Nano Banana">사진: 사운드로잉 · 색보정: Gemini 나노바나나</p>
-    비로소433 · Namwon-ri, Seogwipo, Jeju<br><span class="ver">v1.3.3 · 2026-11-16</span>
+    비로소433 · Namwon-ri, Seogwipo, Jeju<br><span class="ver">v1.5 · 2026-11-27</span>
   </footer>
+</div>
+
+
+<!-- v1.5 안내 팝업: 위·아래 '닫기' 또는 뒤로 가기로만 닫힘 -->
+<div class="sp" id="secPop" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+  <div class="sp-head">
+    <h2 id="spTitle"></h2>
+    <div class="sp-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button><button type="button" data-lang="ja">日</button>
+    </div>
+    <button class="sp-x" id="spX" type="button"><span aria-hidden="true">✕</span><span data-ko="닫기" data-en="Close" data-zh="关闭" data-ja="閉じる">닫기</span></button>
+  </div>
+  <div class="sp-body" id="spBody"><div class="sp-in" id="spIn"></div>
+    <div class="sp-in"><button class="sp-close2" id="spClose2" type="button" data-ko="닫기" data-en="Close" data-zh="关闭" data-ja="閉じる">닫기</button></div>
+  </div>
 </div>
 
 <!-- 지도 안내 페이지 (장소를 누르면 열림) -->
@@ -804,7 +1066,27 @@ html[lang="zh-CN"] .row.jeju-map, html[lang="zh-CN"] #mpGoogle { display: none !
   <div class="mr-foot"><span class="mr-note" id="mrNote"></span><button class="mr-replay" id="mrReplay" type="button" data-ko="다시 보기" data-en="Replay" data-zh="再看一次" data-ja="もう一度見る">다시 보기</button></div>
 </div></div>
 
-<div class="sitemap-view" id="siteMapView" role="dialog" aria-modal="true" aria-label="비로소433 전체 약도"><button class="close" id="siteMapClose" aria-label="닫기">✕</button><div class="sv-scroll"><img id="siteMapImg" alt="비로소433 전체 약도"></div></div>
+<div class="sitemap-view" id="siteMapView" role="dialog" aria-modal="true" aria-label="비로소433 전체 약도"><button class="close" id="siteMapClose" aria-label="닫기">✕</button><div class="sv-scroll"><img id="siteMapImg" alt="비로소433 전체 약도"></div><div class="sv-tools"><button type="button" class="sv-b" data-z="-" aria-label="축소">－</button><button type="button" class="sv-b" data-z="+" aria-label="확대">＋</button><button type="button" class="sv-b" data-z="0" data-ko="원래대로" data-en="Reset" data-zh="还原" data-ja="元に戻す">원래대로</button><button type="button" class="sv-b sv-rot" id="svRot" aria-pressed="false" data-ko="가로로 크게 보기" data-en="Rotate to fill" data-zh="横向放大" data-ja="横向きで大きく">가로로 크게 보기</button></div></div>
+
+<!-- 내 방 Wi-Fi (v1.4) — 손님이 '닫기'를 눌러야만 닫힘 -->
+<div class="wf" id="wf" role="dialog" aria-modal="true" aria-labelledby="wfTitle">
+  <div class="wf-sheet">
+    <div class="wf-head">
+      <h2 id="wfTitle"></h2>
+      <button class="wf-x" id="wfX" type="button"><span aria-hidden="true">✕</span><span data-ko="닫기" data-en="Close" data-zh="关闭" data-ja="閉じる">닫기</span></button>
+    </div>
+    <div id="wfPick">
+      <p class="wf-lead" data-ko="묵고 계신 방 번호를 눌러 주세요." data-en="Please tap your room number." data-zh="请点击您入住的房间号。" data-ja="ご宿泊のお部屋の番号を押してください。">묵고 계신 방 번호를 눌러 주세요.</p>
+      <div class="wf-rooms" id="wfRooms"></div>
+    </div>
+    <div class="wf-box" id="wfShow" hidden>
+      <div class="wf-field"><div><small data-ko="Wi-Fi 이름" data-en="Network name" data-zh="Wi-Fi 名称" data-ja="Wi-Fi 名">Wi-Fi 이름</small><b id="wfSsid"></b></div><button class="wf-copy" id="wfCopySsid" type="button"></button></div>
+      <div class="wf-field pw"><div><small data-ko="비밀번호" data-en="Password" data-zh="密码" data-ja="パスワード">비밀번호</small><b id="wfPw"></b></div><button class="wf-copy" id="wfCopyPw" type="button"></button></div>
+      <button class="wf-change" id="wfChange" type="button" data-ko="다른 방 고르기" data-en="Choose another room" data-zh="选择其他房间" data-ja="別の部屋を選ぶ">다른 방 고르기</button>
+    </div>
+    <button class="wf-close2" id="wfClose" type="button" data-ko="닫기" data-en="Close" data-zh="关闭" data-ja="閉じる">닫기</button>
+  </div>
+</div>
 
 <!-- 홈 화면에 추가 안내 -->
 <div class="a2hs" id="a2hs" role="dialog" aria-modal="true" aria-labelledby="a2hsTitle">
@@ -878,6 +1160,9 @@ function setLang(lang) {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
   try { localStorage.setItem('lang', lang); } catch (e) {}
   if (typeof window.renderBus === 'function') window.renderBus();
+  if (typeof window.renderWifi === 'function') window.renderWifi();
+  if (typeof window.renderSecPop === 'function') window.renderSecPop();
+  if (typeof window.renderVNotes === 'function') window.renderVNotes();
   if (typeof EAT !== 'undefined' && EAT && document.getElementById('eatpage').classList.contains('open')) renderEat();
   if (typeof SUN_L !== 'undefined' && SUN_L && document.getElementById('sunLabel')) renderSun();
   var m = document.getElementById('mappage'); if (m && m.dataset.place && typeof fillMap === 'function') fillMap(m.dataset.place);
@@ -893,6 +1178,161 @@ document.querySelectorAll('.lang button, .tab-lang').forEach(function (b) {
     saved = ({ ko: 'ko', zh: 'zh', ja: 'ja' })[n] || 'en';
   }
   if (saved !== 'ko') setLang(saved);
+})();
+
+// ── 내 방 Wi-Fi (v1.4) ──
+// ★ 통신사 재계약 등으로 Wi-Fi가 바뀌면 아래 표만 고치면 됩니다. (방 번호: [Wi-Fi 이름, 비밀번호])
+var WIFI = {
+  1: ['U+Net 4BFB', '6146048450'],
+  2: ['U+Net F7C3', '6165187394'],
+  3: ['U+Net 8C93', '6268200169'],
+  4: ['U+Net 336B', '6000054389'],
+  5: ['U+Net E713', '6165188841'],
+  6: ['U+Net E153', '6000001899']
+};
+(function () {
+  var box = document.getElementById('wf'), tile = document.getElementById('wifiTile'), tileTxt = document.getElementById('wifiTileTxt');
+  if (!box || !tile) return;
+  var T = {
+    title: { ko: '내 방 Wi-Fi', en: 'Your room Wi-Fi', zh: '我的房间 Wi-Fi', ja: 'お部屋の Wi-Fi' },
+    tile: { ko: '비밀번호', en: 'Password', zh: '查看密码', ja: 'パスワード' },
+    copy: { ko: '복사', en: 'Copy', zh: '复制', ja: 'コピー' },
+    done: { ko: '복사됨 ✓', en: 'Copied ✓', zh: '已复制 ✓', ja: 'コピー済 ✓' }
+  };
+  function tr(o) { return o[LANG] || o.en; }
+  function roomName(n) { return ({ ko: n + '번룸', en: 'Room ' + n, zh: n + '号房', ja: n + '号室' })[LANG] || ('Room ' + n); }
+  var room = null, opener = null;
+  try { var s = localStorage.getItem('wifiRoom'); if (s && WIFI[s]) room = s; } catch (e) {}
+  function copy(text, btn) {
+    function ok() { btn.textContent = tr(T.done); btn.classList.add('done'); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  }
+  function resetCopy() {
+    ['wfCopySsid', 'wfCopyPw'].forEach(function (id) { var b = document.getElementById(id); b.textContent = tr(T.copy); b.classList.remove('done'); });
+  }
+  function render() {
+    document.getElementById('wfTitle').textContent = room ? tr(T.title) + ' · ' + roomName(room) : tr(T.title);
+    tileTxt.textContent = room ? roomName(room) : tr(T.tile);
+    var rooms = document.getElementById('wfRooms'); rooms.innerHTML = '';
+    Object.keys(WIFI).forEach(function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'wf-room'; b.textContent = roomName(n);
+      b.addEventListener('click', function () { room = n; try { localStorage.setItem('wifiRoom', n); } catch (e) {} resetCopy(); render(); document.getElementById('wfCopyPw').focus(); });
+      rooms.appendChild(b);
+    });
+    document.getElementById('wfPick').hidden = !!room;
+    document.getElementById('wfShow').hidden = !room;
+    if (room) { document.getElementById('wfSsid').textContent = WIFI[room][0]; document.getElementById('wfPw').textContent = WIFI[room][1]; }
+    ['wfCopySsid', 'wfCopyPw'].forEach(function (id) { var b = document.getElementById(id); if (!b.classList.contains('done')) b.textContent = tr(T.copy); else b.textContent = tr(T.done); });
+  }
+  window.renderWifi = render;
+  function open(e) { if (e) e.preventDefault(); opener = tile; resetCopy(); render(); box.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('wfX').focus(); }
+  function close() { if (!box.classList.contains('open')) return; box.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); }
+  tile.addEventListener('click', open);
+  document.getElementById('wfX').addEventListener('click', close);
+  document.getElementById('wfClose').addEventListener('click', close);
+  document.getElementById('wfChange').addEventListener('click', function () { room = null; try { localStorage.removeItem('wifiRoom'); } catch (e) {} render(); });
+  document.getElementById('wfCopySsid').addEventListener('click', function () { copy(WIFI[room][0], this); });
+  document.getElementById('wfCopyPw').addEventListener('click', function () { copy(WIFI[room][1], this); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  render();
+})();
+
+
+// ━━ v1.5 안내 팝업: 메뉴·바로가기를 누르면 해당 안내가 팝업으로 ━━
+(function () {
+  var pop = document.getElementById('secPop'), inner = document.getElementById('spIn'), body = document.getElementById('spBody');
+  var title = document.getElementById('spTitle');
+  var SECS = ['directions', 'checkin', 'room', 'breakfast', 'spaces', 'around', 'living', 'contact', 'siteinfo', 'video'];
+  var cur = null, home = null, opener = null, deep = false;
+  function sec(id) { return document.getElementById(id); }
+  function videoSrc() {
+    var k = (LANG === 'zh' || LANG === 'ja' || LANG === 'en') ? LANG : 'en';
+    inner.querySelectorAll('video.vid').forEach(function (v) {
+      var want = v.dataset['src' + k.charAt(0).toUpperCase() + k.slice(1)];
+      if (v.getAttribute('src') !== want) { v.pause(); v.setAttribute('src', want); }
+    });
+  }
+  function render() {
+    if (!cur) return;
+    var h = sec(cur).querySelector('h2');
+    title.textContent = h ? h.textContent : '';
+    pop.querySelectorAll('.sp-lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)); });
+    if (cur === 'video') videoSrc();
+  }
+  window.renderSecPop = render;
+  function put(id) {
+    if (cur) back();
+    var el = sec(id); home = { parent: el.parentNode, next: el.nextSibling };
+    inner.appendChild(el); cur = id; body.scrollTop = 0; render();
+  }
+  function back() {
+    var el = sec(cur);
+    el.querySelectorAll('video').forEach(function (v) { v.pause(); });
+    home.parent.insertBefore(el, home.next); cur = null;
+  }
+  function open(id, fromBtn, isDeep) {
+    if (!sec(id)) return;
+    if (pop.classList.contains('open')) {           // 팝업 안에서 다른 안내로 이동
+      put(id); try { history.replaceState({ sec: id }, '', '#' + id); } catch (e) {} return;
+    }
+    opener = fromBtn || null; deep = !!isDeep; put(id);
+    pop.classList.add('open');
+    if (!deep) { try { history.pushState({ sec: id }, '', '#' + id); } catch (e) {} }
+    document.getElementById('spX').focus();
+  }
+  window.openSecPop = open;
+  window.closeSecPop = function (fromPop) {
+    if (!pop.classList.contains('open')) return;
+    if (!fromPop && history.state && history.state.sec) { try { history.back(); return; } catch (e) {} }
+    pop.classList.remove('open'); back();
+    if (deep || !fromPop) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    deep = false;
+    if (opener) opener.focus();
+  };
+  document.getElementById('spX').addEventListener('click', function () { window.closeSecPop(false); });
+  document.getElementById('spClose2').addEventListener('click', function () { window.closeSecPop(false); });
+  pop.querySelectorAll('.sp-lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  // 메뉴 타일·바로가기·글 안의 링크(#checkin 등)를 팝업으로
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (SECS.indexOf(id) < 0) return;
+    e.preventDefault(); open(id, a);
+  });
+  // 주소로 바로 들어온 경우 (예: biroso433.com/#checkin)
+  var h = (location.hash || '').slice(1);
+  if (SECS.indexOf(h) >= 0) open(h, null, true);
+})();
+
+// ━━ v1.5 큰 약도: 원본 해상도(필요할 때만 받음) · 확대 · 가로로 크게 보기 ━━
+(function () {
+  var v = document.getElementById('siteMapView'), img = document.getElementById('siteMapImg'), rotBtn = document.getElementById('svRot');
+  var z = 1, rot = false, fallback = null;
+  function key() { var l = (document.documentElement.lang || 'ko').toLowerCase(); return l.indexOf('zh') === 0 ? 'zh' : (['ko', 'en', 'ja'].indexOf(l) >= 0 ? l : 'ko'); }
+  function apply() {
+    if (!v.classList.contains('open')) return;
+    var want = 'media/sitemap-' + key() + (rot ? '-rot' : '') + '.webp';
+    if (img.getAttribute('src') !== want) {
+      if (!fallback || img.getAttribute('src').indexOf('data:') === 0) fallback = img.getAttribute('src');
+      img.onerror = function () { img.onerror = null; if (!rot && fallback) img.src = fallback; };
+      img.src = want;
+    }
+    if (rot) { img.style.height = 'auto'; img.style.width = (100 * z) + 'vw'; }
+    else { img.style.width = 'auto'; img.style.height = 'calc(min(100vh, 900px) * ' + z + ')'; }
+    rotBtn.setAttribute('aria-pressed', String(rot));
+  }
+  new MutationObserver(function () { if (v.classList.contains('open')) { z = 1; apply(); } }).observe(v, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  v.querySelectorAll('.sv-b[data-z]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = b.dataset.z; z = d === '+' ? Math.min(3, z + 0.5) : d === '-' ? Math.max(1, z - 0.5) : 1; apply();
+    });
+  });
+  rotBtn.addEventListener('click', function () { rot = !rot; z = 1; apply(); var s = v.querySelector('.sv-scroll'); s.scrollTop = 0; s.scrollLeft = 0; });
 })();
 
 // ── 홈 화면에 추가: 기기(아이폰·안드로이드·카카오톡 등 앱 안 브라우저)에 맞는 안내를 보여 줌 ──
@@ -1521,5 +1961,143 @@ window.MR=(function(){
   new MutationObserver(function () { if (v.classList.contains('open')) MR.start(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
+</script>
+<script>
+/* v1.5 맛집·편의시설 이름 한 줄 맞춤 2026-11-27 */
+(function(){
+  function shrink(el,min){
+    el.style.fontSize='';
+    if(!el.clientWidth) return false;
+    var f=parseFloat(getComputedStyle(el).fontSize);
+    while(el.scrollWidth>el.clientWidth+1 && f>min){ f-=0.5; el.style.fontSize=f+'px'; }
+    return el.scrollWidth>el.clientWidth+1;
+  }
+  function fit(){
+    document.querySelectorAll('.eat-item strong').forEach(function(el){
+      var kr=el.querySelector('.eat-kr'); if(kr) kr.style.fontSize='';
+      if(shrink(el,12.5) && kr){ kr.style.fontSize='10.5px'; shrink(el,12); }
+    });
+    document.querySelectorAll('.eat-item small').forEach(function(el){ shrink(el,11.5); });
+  }
+  window.fitEatNames=fit;
+  function arm(){
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(){requestAnimationFrame(fit)});
+      ['eatpage','nearpage'].forEach(function(id){var d=document.getElementById(id); if(d) ro.observe(d);});
+    }
+    ['eatpage','nearpage'].forEach(function(id){var d=document.getElementById(id); if(d) new MutationObserver(function(){requestAnimationFrame(fit)}).observe(d,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class','style']});});
+    window.addEventListener('resize',fit);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',arm); else arm();
+})();
+</script>
+
+<div class="vp" id="vp" role="dialog" aria-modal="true" aria-label="Video">
+  <video id="vpVid" playsinline controls preload="metadata"></video>
+  <div class="vp-top"><span class="vp-count" id="vpCount"></span><span class="vp-title" id="vpTitle"></span>
+    <button class="vp-x" id="vpX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="vp-nav"><button id="vpPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button id="vpNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+</div>
+<script>
+/* ━━ v1.5 호스트의 영상 노트: 영상 목록 — 새 영상은 여기에 한 줄 추가 ━━ */
+(function () {
+  var VIDEOS = [
+    /* v1.5 샤오홍수 영상 적치: 중국어 화면은 전부, 영어·일본어는 번역판이 생기는 대로 src에 추가 */
+    V('tips','pack','0:36',{ko:'제주 가기 전 꼭 챙길 7가지',en:'7 things to pack for Jeju',zh:'去济州 这7样别忘了！',ja:'済州旅行の持ち物7つ'}),
+    V('tips','bus','1:10',{ko:'공항에서 버스로 비로소433 가기',en:'Airport to Biroso433 by bus',zh:'从济州机场坐巴士到Biroso433',ja:'空港からバスでBiroso433へ'}),
+    V('tips','taxistand','1:22',{ko:'제주공항에서 택시 타기',en:'Taking a taxi at Jeju Airport',zh:'在济州机场这样打车',ja:'済州空港でタクシーに乗る'}),
+    { cat: 'tips', dur: { en: '0:49', ja: '0:49', zh: '0:32' }, poster: { en: 'media/taxi_poster.jpg', ja: 'media/taxi_poster_ja.jpg', zh: 'media/taxi_poster_zh.jpg' },
+      src: { en: 'media/taxi_en.mp4', ja: 'media/taxi_ja.mp4', zh: 'media/taxi_zh.mp4' },
+      t: { ko: '제주에서 택시 타는 법', en: 'How to get a taxi in Jeju', zh: '在济州怎么打车？', ja: '済州でタクシーに乗るには' } },
+    V('tips','budget','0:30',{ko:'교통비·시간 아끼는 법',en:'Save money and time getting around',zh:'济州出行 省钱又省时间',ja:'交通費と時間を節約する方法'}),
+    V('tips','luggage','0:42',{ko:'짐 옮김 서비스로 가볍게',en:'Travel light with luggage delivery',zh:'济州行李寄送 轻装上阵游济州',ja:'荷物配送で身軽に旅を'}),
+    V('tips','talk','0:42',{ko:'말이 안 통할 때 소통하는 법',en:"When you don't speak Korean",zh:'在韩国语言不通？这样沟通就够了',ja:'言葉が通じないときは'}),
+    V('tips','chicken','0:38',{ko:'숙소에서 치킨 배달시키기',en:'Ordering fried chicken to your room',zh:'在韩国民宿 半夜也能点炸鸡！',ja:'宿でチキンの出前を頼む'}),
+    V('stay','sunset','0:48',{ko:'걸어서 5분, 태웃개 노을',en:'Sunset at Taeutgae, a 5-min walk',zh:'步行5分钟 去看济州日落',ja:'歩いて5分、テウッケの夕日'}),
+    V('stay','salon','0:16',{ko:'아침 식사와 살롱',en:'Breakfast in the salon',zh:'济州民宿的早餐 在salon慢慢吃',ja:'朝ごはんとサロン'}),
+    V('stay','night','0:14',{ko:'조용한 정원의 밤',en:'Quiet nights in the garden',zh:'济州民宿的夜晚 安静又温柔',ja:'静かな庭の夜'}),
+    V('stay','tangerine','0:14',{ko:'11월, 귤이 익었어요',en:'November: tangerines are ripe',zh:'11月的济州 橘子熟了',ja:'11月、みかんが実りました'}),
+    V('stay','rooms','0:16',{ko:'객실 6개 둘러보기',en:'A look at our 6 rooms',zh:'济州民宿 6间客房长这样',ja:'6つの客室をご紹介'}),
+    V('stay','host','0:32',{ko:'여행 계획, 호스트에게 물어보세요',en:'Ask your host about your plans',zh:'旅行计划 直接问房东！',ja:'旅の計画はホストに相談を'}),
+    V('stay','dolphin','0:41',{ko:'바닷가 산책길에서 만난 돌고래',en:'Dolphins on a seaside walk',zh:'散步去海边的路上 遇见了海豚！',ja:'海辺の散歩道でイルカに出会う'}),
+    V('stay','haenyeo','0:46',{ko:'바다 위 주황 테왁, 해녀',en:'Orange floats at sea: the haenyeo',zh:'海面上的橙色"테왁" 是济州海女在工作',ja:'海に浮かぶオレンジのテワク、海女'}),
+    V('stay','choryeo','1:35',{ko:'고양이 초려 이야기',en:'The story of our cat Choryeo',zh:'这两只小猫的名字 来自「三顾茅庐」',ja:'猫のチョリョの話'}),
+    V('stay','kkamang','1:42',{ko:'강아지 까망 이야기',en:'The story of our dog Kkamang',zh:'这只黑狗是自己找上门来的',ja:'犬のカマンの話'})
+  ];
+  function V(cat, id, d, t) { return { cat: cat, dur: { zh: d }, poster: { zh: 'media/vn_' + id + '.jpg', en: 'media/vn_' + id + '.jpg' }, src: { zh: 'media/vn_' + id + '_zh.mp4' }, t: t }; }
+  /* 영어·일본어 번역판 (자막없음 원본 + 번역 자막) */
+  ['dolphin', 'haenyeo', 'choryeo', 'kkamang'].forEach(function (id) {
+    VIDEOS.forEach(function (v) {
+      if (v.src.zh !== 'media/vn_' + id + '_zh.mp4') return;
+      ['en', 'ja'].forEach(function (l) { v.src[l] = 'media/vn_' + id + '_' + l + '.mp4'; v.poster[l] = 'media/vn_' + id + '_' + l + '.jpg'; v.dur[l] = v.dur.zh; });
+    });
+  });
+  var CATS = [
+    { id: 'tips', t: { ko: '제주 여행 팁', en: 'Jeju travel tips', zh: '济州旅行小贴士', ja: '済州旅のコツ' } },
+    { id: 'stay', t: { ko: '비로소433 즐기기', en: 'Enjoy Biroso433', zh: 'Biroso433 玩法', ja: 'Biroso433の楽しみ方' } }
+  ];
+  var SOON = { ko: '새 영상 준비 중', en: 'New videos coming soon', zh: '新视频准备中', ja: '新しい動画を準備中' };
+  function L() { return (window.LANG === 'zh' || window.LANG === 'ja' || window.LANG === 'en') ? window.LANG : 'en'; }
+  function T(o) { var l = window.LANG || 'ko'; return o[l] || o.en; }
+  function list(cat) { var l = L(); return VIDEOS.filter(function (v) { return v.cat === cat && v.src[l]; }); }
+  var vp, vid, cur = [], idx = 0, opener = null;
+  function render() {
+    var box = document.getElementById('vnShelves'); if (!box) return;
+    var html = '';
+    CATS.forEach(function (c) {
+      var vs = list(c.id);
+      html += '<div class="vn-shelf"><h3>' + T(c.t) + (vs.length ? ' <span>' + vs.length + '</span>' : '') + '</h3><div class="vn-row">';
+      vs.forEach(function (v, i) {
+        html += '<button class="vn-card" data-cat="' + c.id + '" data-i="' + i + '"><span class="vn-thumb" style="background-image:url(' + (v.poster[L()] || v.poster.en) + ')">' +
+          '<span class="vn-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="vn-dur">' + (v.dur[L()] || '') + '</span></span>' +
+          '<span class="vn-t">' + T(v.t) + '</span></button>';
+      });
+      if (!vs.length) html += '<div class="vn-card vn-soon"><span class="vn-thumb"><em>' + T(SOON) + '</em></span></div>';
+      html += '</div></div>';
+    });
+    box.innerHTML = html;
+  }
+  window.renderVNotes = render;
+  function show(i) {
+    idx = Math.max(0, Math.min(cur.length - 1, i));
+    var v = cur[idx];
+    vid.pause(); vid.setAttribute('poster', v.poster[L()] || v.poster.en); vid.src = v.src[L()];
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    document.getElementById('vpTitle').textContent = T(v.t);
+    document.getElementById('vpCount').textContent = (idx + 1) + ' / ' + cur.length;
+    document.getElementById('vpPrev').disabled = idx === 0;
+    document.getElementById('vpNext').disabled = idx === cur.length - 1;
+    vp.classList.toggle('single', cur.length < 2);
+  }
+  function open(cat, i, btn) { cur = list(cat); if (!cur.length) return; opener = btn; vp.classList.add('open'); show(i); }
+  function close() {
+    vid.pause(); vid.removeAttribute('src'); try { vid.load(); } catch (e) {}
+    vp.classList.remove('open'); if (opener && opener.focus) opener.focus();
+  }
+  function init() {
+    vp = document.getElementById('vp'); vid = document.getElementById('vpVid'); if (!vp) return;
+    render();
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('.vn-card[data-cat]');
+      if (c) open(c.dataset.cat, +c.dataset.i, c);
+    });
+    document.getElementById('vpX').addEventListener('click', close);
+    document.getElementById('vpPrev').addEventListener('click', function () { show(idx - 1); });
+    document.getElementById('vpNext').addEventListener('click', function () { show(idx + 1); });
+    vid.addEventListener('ended', function () { if (idx < cur.length - 1) show(idx + 1); });
+    var y0 = null;
+    vp.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+    vp.addEventListener('touchend', function (e) {
+      if (y0 === null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (Math.abs(dy) > 70 && cur.length > 1) show(idx + (dy < 0 ? 1 : -1));
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (!vp.classList.contains('open')) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); show(idx + 1); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); show(idx - 1); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 </body></html>
