@@ -977,7 +977,7 @@ footer { padding-block: 16px 12px; }
   </main>
 
   <footer>
-    비로소433 · Namwon-ri, Seogwipo, Jeju<br><span class="ver">v1.5.5 · 2026-11-28</span>
+    비로소433 · Namwon-ri, Seogwipo, Jeju<br><span class="ver">v1.5.7 · 2026-11-28</span>
   </footer>
 </div>
 
@@ -2027,7 +2027,7 @@ window.MR=(function(){
   function V(cat, id, d, t) { return { cat: cat, dur: { zh: d }, poster: { zh: 'media/vn_' + id + '.jpg', en: 'media/vn_' + id + '.jpg' }, src: { zh: 'media/vn_' + id + '_zh.mp4' }, t: t }; }
   /* 영어·일본어 번역판 (자막없음 원본 + 번역 자막) */
   var DUR2 = { talk: '1:01', luggage: '0:54', chicken: '0:54', budget: '0:37', host: '0:42' };
-  ['bus', 'taxistand', 'dolphin', 'haenyeo', 'choryeo', 'kkamang', 'talk', 'luggage', 'chicken', 'budget', 'host', 'rooms', 'salon', 'night', 'tangerine'].forEach(function (id) {
+  ['bus', 'taxistand', 'dolphin', 'haenyeo', 'choryeo', 'kkamang', 'talk', 'luggage', 'chicken', 'budget', 'host', 'rooms', 'salon', 'night', 'tangerine', 'sunset', 'pack'].forEach(function (id) {
     VIDEOS.forEach(function (v) {
       if (v.src.zh !== 'media/vn_' + id + '_zh.mp4') return;
       ['en', 'ja'].forEach(function (l) { v.src[l] = 'media/vn_' + id + '_' + l + '.mp4' + (id === 'bus' || id === 'taxistand' ? '?v=153' : ''); v.poster[l] = 'media/vn_' + id + '_' + l + '.jpg'; v.dur[l] = DUR2[id] || v.dur.zh; });
