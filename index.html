@@ -977,7 +977,7 @@ footer { padding-block: 16px 12px; }
   </main>
 
   <footer>
-    비로소433 · Namwon-ri, Seogwipo, Jeju<br><span class="ver">v1.5 · 2026-11-27</span>
+    비로소433 · Namwon-ri, Seogwipo, Jeju<br><span class="ver">v1.5.3 · 2026-11-28</span>
   </footer>
 </div>
 
@@ -2026,10 +2026,10 @@ window.MR=(function(){
   ];
   function V(cat, id, d, t) { return { cat: cat, dur: { zh: d }, poster: { zh: 'media/vn_' + id + '.jpg', en: 'media/vn_' + id + '.jpg' }, src: { zh: 'media/vn_' + id + '_zh.mp4' }, t: t }; }
   /* 영어·일본어 번역판 (자막없음 원본 + 번역 자막) */
-  ['dolphin', 'haenyeo', 'choryeo', 'kkamang'].forEach(function (id) {
+  ['bus', 'taxistand', 'dolphin', 'haenyeo', 'choryeo', 'kkamang'].forEach(function (id) {
     VIDEOS.forEach(function (v) {
       if (v.src.zh !== 'media/vn_' + id + '_zh.mp4') return;
-      ['en', 'ja'].forEach(function (l) { v.src[l] = 'media/vn_' + id + '_' + l + '.mp4'; v.poster[l] = 'media/vn_' + id + '_' + l + '.jpg'; v.dur[l] = v.dur.zh; });
+      ['en', 'ja'].forEach(function (l) { v.src[l] = 'media/vn_' + id + '_' + l + '.mp4' + (id === 'bus' || id === 'taxistand' ? '?v=153' : ''); v.poster[l] = 'media/vn_' + id + '_' + l + '.jpg'; v.dur[l] = v.dur.zh; });
     });
   });
   var CATS = [
